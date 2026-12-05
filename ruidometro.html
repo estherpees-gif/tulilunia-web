@@ -106,6 +106,8 @@ main[data-character="daniel"] .actor{width:min(72%,440px)}
 @media (max-width:620px){.home-link{display:none}}#summaryTitle:focus-visible{outline:2px solid #ffdfa0;outline-offset:4px}
 
 .star-reward{margin:0 0 .75rem;color:#ffe7a7}.star-reward a{display:inline-block;margin:.15rem .4rem;color:#fff4db;text-underline-offset:.2em}.star-reward a:focus-visible{outline:2px solid #ffdfa0;outline-offset:3px}
+
+#scenePicker .review{margin-top:12px}#scenePicker .scene-note{margin:8px 0 12px}
 </style>
 <main data-level="0"><div class="scene-art" aria-hidden="true"><img id="sceneArt0" alt=""><img id="sceneArt1" alt=""><img id="sceneArt2" alt=""></div>
 <header><button id="scenes" aria-haspopup="dialog">Escenarios · Pablo Patata</button><a class="home-link" href="./#tulilunia-en-clase">Volver a Tulilunia</a><button id="full">Pantalla completa</button></header>
@@ -147,9 +149,9 @@ main[data-character="daniel"] .actor{width:min(72%,440px)}
 <p class="note" id="status">Elige un modo y activa el micrófono. No se graba ni se envía audio.</p><p class="credits">Ladridos: <a href="https://elevenlabs.io/sound-effects/barking-dog">ElevenLabs</a>. Gruñido: <a href="https://commons.wikimedia.org/wiki/File:Dogs%27-Expectation-about-Signalers%27-Body-Size-by-Virtue-of-Their-Growls-pone.0015175.s007.ogg">Faragó y cols.</a>, <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a> (suavizado al final). El progreso se guarda solo en este navegador.</p></footer><div id="unlockToast" role="status" hidden></div>
 <dialog id="scenePicker" aria-labelledby="sceneTitle">
 <div class="scene-head"><div><div class="kicker">COLECCIÓN DEL AULA</div><h2 id="sceneTitle">Escenarios</h2><p id="sceneProgress"></p></div><button id="closeScenes" aria-label="Cerrar escenarios">Cerrar</button></div>
+<label class="review"><input type="checkbox" id="allPreview"> Modo docente: probar todos los escenarios</label>
+<p class="scene-note" id="sceneHelp">Un escenario nuevo por cada 5 estrellas ganadas. Los desbloqueos no se pierden por avisos de ruido.</p>
 <div class="scene-grid" id="sceneGrid"></div>
-<label class="review"><input type="checkbox" id="allPreview"> Vista previa del docente (no desbloquea ni guarda)</label>
-<p class="scene-note">Un escenario nuevo por cada 5 estrellas ganadas. Los desbloqueos no se pierden por avisos de ruido.</p>
 </dialog></main><script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],stage=$('main'),bars=Array.from({length:20},()=>$('#meter').appendChild(document.createElement('i')));
 const titles=['Modo Ninja','Modo Detective','Modo Equipo','Modo Concierto'],hints=['Silencio total.','Se permiten susurros.','Podemos hablar alto, sin gritar.','Se permite más volumen, sin alaridos.'],noiseNames=['Silencio','Susurros','Conversación alta','Gritos','Alaridos'];
@@ -161,7 +163,7 @@ const save=readSave(), valid=(v,f,max)=>Number.isFinite(v)&&v>=0?Math.min(max,Ma
 let rewardCelebrated=save.rewardCelebrated===true;
 let history=Array.isArray(save.history)?save.history.filter(x=>x&&Number.isFinite(x.seconds)).slice(-30):[];
 let ctx,stream,analyser,data,microphone=false,starting=false,muted=false,seconds=Math.max(6,valid(save.seconds,120,3600)),streak=0,profile=valid(save.profile,3,3),demoActive=false,noise=0,stars=valid(save.stars,0,1000000),best=valid(save.best,0,86400),goal=0,strikes=valid(save.strikes,0,5),running=false,level=0,demo=0,previous=performance.now(),pendingLevel=0,pendingAt=0,quietMicUntil=0,visualUntil=0,lastSound=-1e9,next=[0,0,0,0],smooth=0,raf,lastSaved=0;
-function saveNow(){if(session?.kind==='demo'||previewOnly)return;const payload=JSON.stringify({seconds,stars,best,history,strikes,profile,earnedTotal,sceneKey,summarySaved,rewardCelebrated,sensitivity:Math.round(Number($('#sensitivity').value))});
+function saveNow(){if(session?.kind==='demo'||session?.kind==='teacher'||previewOnly)return;const payload=JSON.stringify({seconds,stars,best,history,strikes,profile,earnedTotal,sceneKey,summarySaved,rewardCelebrated,sensitivity:Math.round(Number($('#sensitivity').value))});
  if(location.protocol==='https:')try{document.cookie=KEY+'='+encodeURIComponent(payload)+'; Path=/; Max-Age=31536000; SameSite=Lax; Secure';}catch{}
  try{localStorage.setItem(KEY,payload);}catch{}
 }
@@ -185,7 +187,8 @@ function renderScene(){const x=currentCharacter();
 }
 function refreshCollection(){const grid=$('#sceneGrid');grid.replaceChildren();
  const nextScene=collection.find(x=>x.need>earnedTotal);
- $('#sceneProgress').textContent=nextScene?earnedTotal+' estrellas ganadas · Faltan '+(nextScene.need-earnedTotal)+' para '+nextScene.name+'.':earnedTotal+' estrellas ganadas · Colección completa.';
+ $('#sceneProgress').textContent=previewOnly?'Modo docente · 8 escenarios disponibles.':nextScene?earnedTotal+' estrellas ganadas · Faltan '+(nextScene.need-earnedTotal)+' para '+nextScene.name+'.':earnedTotal+' estrellas ganadas · Colección completa.';
+ $('#sceneHelp').textContent=previewOnly?'El personaje se mantiene al activar el micro o simular ruido. La prueba no cambia las estrellas ni los récords de la clase.':'Un escenario nuevo por cada 5 estrellas ganadas. Los desbloqueos no se pierden por avisos de ruido.';
  for(const x of collection){const enabled=(previewOnly||x.need<=earnedTotal)&&!!(x.poses||x.frames);
   const btn=document.createElement('button');btn.type='button';btn.disabled=!enabled;btn.setAttribute('aria-pressed',String(x===currentCharacter()));
   if(x.thumb){const img=document.createElement('img');img.loading='lazy';img.src=x.thumb;img.alt='';btn.append(img);}
@@ -197,13 +200,13 @@ function refreshCollection(){const grid=$('#sceneGrid');grid.replaceChildren();
 }
 function earnedStar(){earnedTotal++;
  const gained=collection.find(x=>x.need===earnedTotal);
- if(gained&&session?.kind!=='demo'){const t=$('#unlockToast');t.hidden=false;t.textContent='¡Nuevo escenario desbloqueado! '+gained.name+' · '+gained.label;
+ if(gained&&!previewOnly&&session?.kind!=='demo'&&session?.kind!=='teacher'){const t=$('#unlockToast');t.hidden=false;t.textContent='¡Nuevo escenario desbloqueado! '+gained.name+' · '+gained.label;
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true;},7500);}
  refreshCollection();
 }
-$('#scenes').onclick=()=>{$('#allPreview').disabled=running;refreshCollection();$('#scenePicker').showModal();};
+$('#scenes').onclick=()=>{$('#allPreview').disabled=running||starting;refreshCollection();$('#scenePicker').showModal();};
 $('#closeScenes').onclick=()=>$('#scenePicker').close();
-$('#allPreview').onchange=e=>{if(microphone||running){e.target.checked=previewOnly;return;}previewOnly=e.target.checked;if(!previewOnly)previewKey=null;renderScene();};
+$('#allPreview').onchange=e=>{if(microphone||running||starting){e.target.checked=previewOnly;return;}previewOnly=e.target.checked;if(!previewOnly)previewKey=null;renderScene();};
 function resetStreak(){streak=0;goal=history.length?Math.max(seconds,best+60):seconds;saveNow();}
 goal=history.length?Math.max(seconds,best+60):seconds;
 $('#minutes').value=+(seconds/60).toFixed(2);$('#sensitivity').value=valid(save.sensitivity,52,100);$('#sensOut').textContent=$('#sensitivity').value+' %';
@@ -212,21 +215,21 @@ function updateClock(){$('#time').textContent=clock(goal-streak);$('#best').text
 let session=null,lastReport=summarySaved;
 const stopText='Parar y ver resumen';
 function restoreDemo(){if(!demoBackup)return;({stars,best,history,strikes,earnedTotal,sceneKey}=demoBackup);demoBackup=null;}
-function beginSession(kind){if(kind==='mic'){restoreDemo();session=null;previewOnly=false;previewKey=null;$('#allPreview').checked=false;renderScene();}
- if(kind==='demo')demoBackup={stars,best,history:history.slice(),strikes,earnedTotal,sceneKey};
+function beginSession(kind){if(kind==='mic'){restoreDemo();session=null;if(previewOnly){kind='teacher';}else{previewKey=null;}renderScene();}
+ if(kind==='demo'||kind==='teacher')demoBackup={stars,best,history:history.slice(),strikes,earnedTotal,sceneKey};
  resetStreak();session={kind,elapsed:0,levels:[0,0,0,0],best:0,earned:0,lost:0,warnings:0,total:stars};previous=performance.now();$('#summary').hidden=true;$('#live').hidden=false;$('#lastSummary').hidden=true;}
 function endSession(){if(!session)return;const celebrate=session.kind==='mic'&&!rewardCelebrated&&earnedTotal>=REWARD_STARS;
  if(celebrate)rewardCelebrated=true;
  lastReport={...session,total:stars};session=null;
- if(lastReport.kind==='demo'){restoreDemo();resetStreak();updateStars();renderScene();}
+ if(lastReport.kind==='demo'||lastReport.kind==='teacher'){restoreDemo();resetStreak();updateStars();renderScene();}
  else{summarySaved={...lastReport,elapsed:Math.round(lastReport.elapsed),levels:lastReport.levels.map(x=>Math.round(x))};saveNow();}
  renderSummary();
  if(celebrate){try{window.open(REWARD_URL,'_blank','noopener,noreferrer');}catch{}}
 }
 function renderSummary(){if(!lastReport)return;const x=lastReport;
  $('#starReward').hidden=x.kind!=='mic'||!rewardCelebrated;
- $('#summaryKind').textContent=x.kind==='demo'?'PRUEBA TERMINADA':'SESIÓN TERMINADA';
- $('#summaryStatus').textContent=x.kind==='demo'?'Prueba sin micrófono.':'Micrófono apagado.';
+ $('#summaryKind').textContent=x.kind==='demo'||x.kind==='teacher'?'PRUEBA TERMINADA':'SESIÓN TERMINADA';
+ $('#summaryStatus').textContent=x.kind==='demo'?'Prueba sin micrófono.':x.kind==='teacher'?'Modo docente con micrófono. No se ha guardado progreso.':'Micrófono apagado.';
  for(const [id,n] of Object.entries({statDuration:clock(Math.floor(x.elapsed+1e-8)),statStreak:clock(x.best),statEarned:x.earned,statLost:x.lost,statWarnings:x.warnings,statTotal:x.total}))$('#'+id).textContent=n;
  const each=all('.session-band span'); x.levels.forEach((v,i)=>{$('#statN'+i).textContent=clock(Math.floor(v+1e-8));if(each[i])each[i].style.width=(x.elapsed?100*v/x.elapsed:0)+'%';});
  $('#live').hidden=true;$('#summary').hidden=false;$('#lastSummary').hidden=true;$('#summaryTitle').focus?.();
@@ -258,7 +261,7 @@ function loop(now){if(document.hidden){previous=now;raf=requestAnimationFrame(lo
  $('#meter').setAttribute('aria-valuenow',Math.round(volume*100));updateClock();raf=requestAnimationFrame(loop);
 }
 function stopMic(){if(stream)stream.getTracks().forEach(t=>t.stop());if(ctx)ctx.close().catch(()=>{});stream=ctx=analyser=null;microphone=false;running=false;resetStreak();stopSounds();$('#mic').textContent='Activar micrófono';}
-$('#mic').onclick=async()=>{if(starting)return;if(microphone){stopMic();noise=0;state(0,performance.now(),true,false);$('#status').textContent='Micrófono apagado.';endSession();return;}if(!navigator.mediaDevices?.getUserMedia){$('#status').textContent='El navegador no permite el micrófono aquí. Usa los botones de prueba.';return;}starting=true;$('#mic').disabled=true;try{stream=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:false,echoCancellation:true}});ctx=new AudioContext();await ctx.resume();analyser=ctx.createAnalyser();analyser.fftSize=1024;ctx.createMediaStreamSource(stream).connect(analyser);data=new Float32Array(analyser.fftSize);smooth=-66;pendingLevel=0;pendingAt=performance.now();microphone=true;running=true;demoActive=false;beginSession('mic');$('#demoToggle').textContent='Probar sin micrófono';$('#demoNoise').disabled=true;$('#mic').textContent=stopText;$('#status').textContent='Micrófono activo. Solo se mide el volumen en este dispositivo.';state(0,performance.now());}catch(e){stopMic();$('#status').textContent='No he podido activar el micrófono. Revisa el permiso del navegador o usa los botones de prueba.';}finally{starting=false;$('#mic').disabled=false;}};
+$('#mic').onclick=async()=>{if(starting)return;if(microphone){stopMic();noise=0;state(0,performance.now(),true,false);$('#status').textContent='Micrófono apagado.';endSession();return;}if(!navigator.mediaDevices?.getUserMedia){$('#status').textContent='El navegador no permite el micrófono aquí. Usa los botones de prueba.';return;}starting=true;$('#mic').disabled=true;try{stream=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:false,echoCancellation:true}});ctx=new AudioContext();await ctx.resume();analyser=ctx.createAnalyser();analyser.fftSize=1024;ctx.createMediaStreamSource(stream).connect(analyser);data=new Float32Array(analyser.fftSize);smooth=-66;pendingLevel=0;pendingAt=performance.now();microphone=true;running=true;demoActive=false;beginSession('mic');$('#demoToggle').textContent='Probar sin micrófono';$('#demoNoise').disabled=true;$('#mic').textContent=stopText;$('#status').textContent=previewOnly?'Modo docente con micro. No se guardan estrellas ni récords.':'Micrófono activo. Solo se mide el volumen en este dispositivo.';state(0,performance.now());}catch(e){stopMic();$('#status').textContent='No he podido activar el micrófono. Revisa el permiso del navegador o usa los botones de prueba.';}finally{starting=false;$('#mic').disabled=false;}};
 all('[data-profile]').forEach(b=>b.onclick=()=>choose(+b.dataset.profile));
 $('#demoToggle').onclick=()=>{if(microphone){stopMic();noise=0;state(0,performance.now(),true,false);endSession();return;}
  demoActive=!demoActive;running=demoActive;$('#demoNoise').disabled=!demoActive;$('#demoToggle').textContent=demoActive?stopText:'Probar sin micrófono';
