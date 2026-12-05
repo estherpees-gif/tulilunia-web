@@ -4,7 +4,7 @@
 <meta name="description" content="El ruidómetro de Pablo Patata para el aula: elige el nivel de voz, gana estrellas y desbloquea personajes de Tulilunia.">
 <meta name="theme-color" content="#172720">
 <link rel="canonical" href="https://tulilunia.com/ruidometro.html">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-bWH1sg+52S58UvfKOAb1P7EnbRpvm+QXSigbH2HZ/0o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-DUFBme6dMv5HscGOw9IgFetESnkKIj88SAsX4i6/B0A='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <style>
 *{box-sizing:border-box}html{color-scheme:dark}body{margin:0;color:#fff4d9;background:#152322;font:16px system-ui,sans-serif}
 main{--accent:#f4d68a;--btn:#314940;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;max-width:1800px;margin:auto;padding:clamp(16px,3vw,52px);isolation:isolate;position:relative;overflow:hidden}
@@ -108,9 +108,55 @@ main[data-character="daniel"] .actor{width:min(72%,440px)}
 .star-reward{margin:0 0 .75rem;color:#ffe7a7}.star-reward a{display:inline-block;margin:.15rem .4rem;color:#fff4db;text-underline-offset:.2em}.star-reward a:focus-visible{outline:2px solid #ffdfa0;outline-offset:3px}
 
 #scenePicker .review{margin-top:12px}#scenePicker .scene-note{margin:8px 0 12px}
+#teacherBar{flex-basis:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:.6rem 0 0;padding:.6rem .8rem;border:1px solid #efcd8380;border-radius:20px;background:#1a2c25ef;color:#fff4d9;font-size:.81rem}
+#teacherBar strong{margin-inline-end:auto}#teacherBar button{padding:.44em .73em}#exitPreview{background:#ffdf9a;color:#202b23}
+header{flex-wrap:wrap}
+main[data-level="2"]:after,main[data-level="3"]:after,main:not([data-character="patata"])[data-level="3"]:after{background:radial-gradient(ellipse at 38% 38%,#e62b1955,transparent 58%),linear-gradient(180deg,#7e101190,#bb311143 48%,#400b14cc);mix-blend-mode:normal}
+main[data-level="2"]:after{opacity:.64}main[data-level="3"]:after{opacity:1}main[data-level="3"]{--accent:#ffad98}
+main[data-level="3"] .scene-art img{filter:saturate(1.18) contrast(1.06)}
+#volcano{position:absolute;inset:0 auto auto 0;width:min(52%,770px);height:min(64%,680px);z-index:-1;pointer-events:none;opacity:0;transform:translate(-3%,9%) scale(.94);transform-origin:20% 75%;transition:opacity .55s,transform .6s;filter:drop-shadow(0 10px 24px #4e0a15b8)}
+main[data-level="3"] #volcano{opacity:.97;transform:translate(-3%,9%) scale(1)}
+#volcano .vsmoke{transform-origin:218px 226px;animation:vol-smoke 2.8s ease-out infinite}
+#volcano .vsteam{animation-delay:-1.3s}
+#volcano .vlava{transform-origin:218px 226px;animation:vol-jet 1.65s ease-in-out infinite}
+#volcano .vember{transform-box:fill-box;transform-origin:center;animation:vol-ember 1.65s ease-out infinite}
+@keyframes vol-smoke{0%{opacity:.35;transform:translateY(12px) scale(.8)}70%{opacity:.62}100%{opacity:0;transform:translate(-20px,-34px) scale(1.35)}}
+@keyframes vol-jet{0%,100%{transform:scale(.88,.7)}35%{transform:scale(1.06,1.14)}63%{transform:scale(.94,.88)}}
+@keyframes vol-ember{0%{transform:translateY(12px) scale(.5);opacity:.2}26%{opacity:1}100%{transform:translate(var(--ex),var(--ey)) scale(.6);opacity:0}}
+@media(max-width:780px){#volcano{width:85%;height:43%;inset:4% auto auto -6%}}
+#celebration{inset:0;position:absolute;overflow:hidden;pointer-events:none;z-index:5}
+#celebration .piece{position:absolute;left:var(--left);top:var(--top);font-size:var(--size);color:var(--color);text-shadow:0 2px 6px #23193ebb;animation:paper-flight var(--dur) cubic-bezier(.19,.62,.51,.95) var(--delay) both}
+@keyframes paper-flight{0%{opacity:0;transform:scale(.5) translate(0,0)}10%{opacity:1}44%{transform:translate(calc(var(--dx) * .55),var(--lift)) rotate(var(--angle)) scale(1.16)}74%{opacity:1}100%{opacity:0;transform:translate(var(--dx),min(78vh,600px)) rotate(calc(var(--angle) * 2)) scale(.75)}}
+#partyRibbon{position:absolute;left:50%;top:8%;width:max-content;max-width:90%;transform:translateX(-50%);z-index:5;pointer-events:none;text-align:center;padding:.5rem .95rem;border-radius:1.3rem;background:#231b34f5;border:1px solid #ffdc8c;color:#fff2b7;font:800 clamp(1rem,3vw,2.1rem)/1.07 Georgia,serif;box-shadow:0 8px 26px #0e0b1665}
+main[data-party] #partyRibbon{animation:ribbon-in .44s ease-out both}
+@keyframes ribbon-in{from{transform:translate(-50%,10px) scale(.82);opacity:0}}
+main[data-party] .actor,main[data-painted="true"][data-party] #sceneArt0{animation:var(--dance) 1.45s ease-in-out both}
+main[data-painted="true"][data-party] #sceneArt0{transform-origin:33% 55%}
+main[data-party="patata"]{--dance:patata-dance}main[data-party="estela"]{--dance:estela-dance}main[data-party="arturo"]{--dance:arturo-dance}main[data-party="bruno"]{--dance:bruno-dance}main[data-party="daniel"]{--dance:daniel-dance}main[data-party="pablo"]{--dance:pablo-dance}main[data-party="tina"]{--dance:tina-dance}main[data-party="brisa"]{--dance:brisa-dance}
+@keyframes patata-dance{18%{transform:scale(1.08,.88)}39%{transform:translateY(-28px) rotate(-8deg) scale(1.055)}69%{transform:rotate(8deg) scale(1.04,.94)}}
+@keyframes estela-dance{25%{transform:translateY(-9px) rotate(-2deg) scale(1.045);filter:brightness(1.25)}56%{transform:translateY(-16px) rotate(3deg) scale(1.055);filter:brightness(1.44)}}
+@keyframes arturo-dance{23%{transform:rotate(-5deg) scale(1.075)}46%{transform:rotate(5deg) scale(1.085)}72%{transform:rotate(-3deg) scale(1.049)}}
+@keyframes bruno-dance{20%{transform:scale(1.06,1.035)}44%{transform:translateY(-7px) scale(1.09,1.12)}68%{transform:scale(1.02,.985)}}
+@keyframes daniel-dance{16%,49%,78%{transform:translateY(-14px) rotate(2deg) scale(1.055)}33%,65%{transform:translateY(3px) rotate(-2deg) scale(1.045,.985)}}
+@keyframes pablo-dance{20%{transform:translateX(-14px) rotate(-4deg) scale(1.09)}50%{transform:translateX(15px) rotate(4deg) scale(1.11)}77%{transform:translateX(-8px) rotate(-2deg) scale(1.07)}}
+@keyframes tina-dance{25%{transform:translateY(3px) scale(1.05,.94)}53%{transform:translateY(-7px) rotate(4deg) scale(1.08)}76%{transform:rotate(-2deg) scale(1.035)}}
+@keyframes brisa-dance{23%{transform:translate(-11px,-6px) scale(1.04) rotate(-2deg)}55%{transform:translate(12px,-12px) scale(1.065) rotate(2deg)}78%{transform:translate(8px,-4px) scale(1.035)}}
+@media(prefers-reduced-motion:reduce){#celebration .piece{visibility:hidden}}
 </style>
 <main data-level="0"><div class="scene-art" aria-hidden="true"><img id="sceneArt0" alt=""><img id="sceneArt1" alt=""><img id="sceneArt2" alt=""></div>
-<header><button id="scenes" aria-haspopup="dialog">Escenarios · Pablo Patata</button><a class="home-link" href="./#tulilunia-en-clase">Volver a Tulilunia</a><button id="full">Pantalla completa</button></header>
+<svg id="volcano" viewBox="0 0 690 490" aria-hidden="true">
+<defs><linearGradient id="volRock" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#86352f"/><stop offset="1" stop-color="#350f1e" stop-opacity=".18"/></linearGradient><linearGradient id="volFire" x2="0" y2="1"><stop stop-color="#ffefb0"/><stop offset=".46" stop-color="#ffad44"/><stop offset="1" stop-color="#f33c29"/></linearGradient><radialGradient id="volGlow"><stop stop-color="#fc552b" stop-opacity=".68"/><stop offset="1" stop-color="#e82529" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="220" cy="228" rx="211" ry="205" fill="url(#volGlow)"/>
+<path class="vsmoke" fill="#6a2133" opacity=".8" d="M145 196Q86 182 128 140q-22-45 38-45-9-53 53-51 26-35 79-3 53 5 37 61 47 24 11 63-35 39-201 31Z"/>
+<path class="vsmoke vsteam" fill="#9d403d" opacity=".8" d="M162 164q-58-43 38-63-26-52 57-45 23 10 30 39 61-5 53 48-3 44-178 21Z"/>
+<path fill="url(#volRock)" d="M12 434 96 367l39-52 32-32 19-54 25-7 32 2 17 42 39 35 45 68 111 75Z"/>
+<path fill="#a2493a" opacity=".52" d="m51 421 86-100 31-37 18-56 37-6-38 94-53 38-40 70Z"/>
+<ellipse cx="219" cy="227" rx="34" ry="9" fill="#ff8750"/>
+<path class="vlava" fill="url(#volFire)" d="M191 226q22-32 2-55 18 2 24 18 12-29 1-62 32 14 29 48 11-22 33-28-25 43-34 80-19 10-55-1Z"/>
+<path fill="none" stroke="#f2553d" stroke-linecap="round" stroke-width="8" d="M229 234q13 35 36 51 18 16 24 42 9 23 29 31M204 234q-7 28-23 51-8 12-10 34"/>
+<g fill="#ffd47a"><circle class="vember" cx="197" cy="178" r="6" style="--ex:-52px;--ey:-48px"/><circle class="vember" cx="215" cy="151" r="7" style="--ex:-19px;--ey:-62px;animation-delay:-.4s"/><circle class="vember" cx="240" cy="165" r="5" style="--ex:37px;--ey:-48px;animation-delay:-.7s"/><circle class="vember" cx="259" cy="183" r="6" style="--ex:64px;--ey:-42px;animation-delay:-.2s"/></g>
+</svg>
+<div id="celebration" aria-hidden="true"></div><div id="partyRibbon" hidden role="status"></div><header><button id="scenes" aria-haspopup="dialog">Escenarios · Pablo Patata</button><a class="home-link" href="./#tulilunia-en-clase">Volver a Tulilunia</a><button id="full">Pantalla completa</button><div id="teacherBar" hidden><strong>Modo docente · la prueba no se guarda</strong><button id="tryAngry">Probar enfado</button><button id="tryVolcano">Probar volcán</button><button id="tryStar">Probar estrella</button><button id="exitPreview">Salir del modo docente</button></div></header>
 <div class="scene">
 <div class="stage" aria-hidden="true">
 <span class="spark" style="left:19%;top:29%"></span><span class="spark" style="left:71%;top:57%;animation-delay:-2s"></span><span class="spark" style="left:37%;top:14%;animation-delay:-3s"></span><span class="spark" style="left:82%;top:32%;animation-delay:-1s"></span><span class="spark" style="left:13%;top:68%;animation-delay:-4s"></span>
@@ -174,9 +220,9 @@ let earnedTotal=Math.max(valid(save.earnedTotal,0,1000000),history.length,stars)
 if(collection.some(x=>x.key===save.sceneKey&&x.need<=earnedTotal&&(x.poses||x.frames)))sceneKey=save.sceneKey;
 const currentCharacter=()=>collection.find(x=>x.key===(previewKey||sceneKey))||collection[0];
 function selectScene(key,temporary=false){const scene=collection.find(x=>x.key===key);if(!scene||!(scene.poses||scene.frames)||(!temporary&&scene.need>earnedTotal))return false;
- if(temporary){previewKey=key;}else{sceneKey=key;previewKey=null;}stopSounds();renderScene();if(!temporary)saveNow();return true;}
+ if(temporary){previewKey=key;}else{sceneKey=key;previewKey=null;}stopSounds();clearParty();renderScene();if(running)state(noise,performance.now(),true,false);if(!temporary)saveNow();return true;}
 function renderScene(){const x=currentCharacter();
- stage.dataset.character=x.key;stage.dataset.preview=String(previewOnly);stage.dataset.painted=String(!!x.frames);
+ stage.dataset.character=x.key;$('#teacherBar').hidden=!previewOnly;$('#allPreview').checked=previewOnly;stage.dataset.preview=String(previewOnly);stage.dataset.painted=String(!!x.frames);
  if(x.bg)stage.style.setProperty('--scenery',"url('"+x.bg+"')");else stage.style.removeProperty('--scenery');
  (x.frames||[]).forEach((value,i)=>{const a=$('#sceneArt'+i);if(a.getAttribute('src')!==value)a.setAttribute('src',value);});
  (x.poses||[]).forEach((value,i)=>{const a=$(['.still','.grr','.bark'][i]);if(a.getAttribute('src')!==value)a.setAttribute('src',value);});
@@ -204,9 +250,15 @@ function earnedStar(){earnedTotal++;
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true;},7500);}
  refreshCollection();
 }
-$('#scenes').onclick=()=>{$('#allPreview').disabled=running||starting;refreshCollection();$('#scenePicker').showModal();};
+$('#scenes').onclick=()=>{$('#allPreview').disabled=!previewOnly&&(running||starting);refreshCollection();$('#scenePicker').showModal();};
 $('#closeScenes').onclick=()=>$('#scenePicker').close();
-$('#allPreview').onchange=e=>{if(microphone||running||starting){e.target.checked=previewOnly;return;}previewOnly=e.target.checked;if(!previewOnly)previewKey=null;renderScene();};
+$('#allPreview').onchange=e=>{
+ if(!e.target.checked){leaveTeacher();return;}
+ if(previewOnly)return;
+ if(microphone||running||starting){e.target.checked=false;return;}
+ teacherBackup={seconds,goal,streak,lastReport,profile,muted,minutes:$('#minutes').value,sensitivity:$('#sensitivity').value};
+ previewOnly=true;renderScene();
+};
 function resetStreak(){streak=0;goal=history.length?Math.max(seconds,best+60):seconds;saveNow();}
 goal=history.length?Math.max(seconds,best+60):seconds;
 $('#minutes').value=+(seconds/60).toFixed(2);$('#sensitivity').value=valid(save.sensitivity,52,100);$('#sensOut').textContent=$('#sensitivity').value+' %';
@@ -238,13 +290,26 @@ $('#lastSummary').onclick=renderSummary;
 if(lastReport)$('#lastSummary').hidden=false;
 $('#summaryBack').onclick=()=>{$('#summary').hidden=true;$('#live').hidden=false;$('#lastSummary').hidden=!lastReport;$('#mic').focus?.();};
 function updateStars(pop=false){$('#stars').textContent=(stars?'★ ':'☆ ')+stars;if(pop){$('#stars').classList.remove('pop');void $('#stars').offsetWidth;$('#stars').classList.add('pop');}}
-function stopSounds(){Object.values(audio).flat().forEach(a=>{a.pause();a.currentTime=0;});quietMicUntil=0;visualUntil=0;stage.dataset.barking='false';}
-function play(l,now,force=false){if(!audio[l]||(!force&&now-lastSound<5500))return;
- if(!['patata','pablo'].includes(currentCharacter().key)){lastSound=now;return;}stopSounds();let a=audio[l][next[l]++%audio[l].length];lastSound=now;const length=Math.max(700,(a.duration||1.25)*1000);if(l===3){stage.dataset.barking='true';visualUntil=now+length;}if(!muted){quietMicUntil=now+length+300;a.play().catch(()=>{quietMicUntil=0;});}}
+function stopSounds(){fxNodes.splice(0).forEach(n=>{try{n.stop();}catch{}});Object.values(audio).flat().forEach(a=>{a.pause();a.currentTime=0;});quietMicUntil=0;visualUntil=0;stage.dataset.barking='false';}
+function play(l,now,force=false){
+ if(!audio[l]||(!force&&now-lastSound<5500))return;
+ stopSounds();lastSound=now;const key=currentCharacter().key,dog=['patata','pablo'].includes(key);
+ if(l===3){stage.dataset.barking='true';visualUntil=now+1200;}
+ if(muted)return;
+ if(dog){
+  const a=audio[l][next[l]++%audio[l].length],length=Math.max(700,(a.duration||1.25)*1000);
+  if(l===3)visualUntil=now+length;
+  quietMicUntil=now+length+300;a.play().catch(()=>{});return;
+ }
+ if(fxCtx?.state!=='running')return;
+ const [a,b,c]=signatures[key][2];quietMicUntil=now+(l===3?1100:900);
+ if(l===2){tone(a,a*.66,.23,0,.087);tone(b,c*.84,.24,.14,.071);}
+ else{tone(95,42,.53,0,.11,'sine');tone(a,b,.19,.04,.083);tone(b*1.25,c*.66,.37,.22,.094);}
+}
 function state(raw,now,force=false,count=true){const from=level;noise=raw;const over=raw>profile;const warning=(over&&profile!==2);const l=!over?0:profile===2?1:raw>=3?3:2;
  if(noise!==0&&streak>0)resetStreak();
  if(l===from&&!force)return;
- level=l;stage.dataset.level=l;$('#num').textContent=profile;$('#mode').textContent=titles[profile];$('#hint').textContent=l===0?hints[profile]:l===1?'Estamos gritando. Bajamos un poco la voz.':l===2?'Hemos superado el volumen permitido. '+currentCharacter().name+' se enfada.':currentCharacter().key==='patata'?'¡Demasiado ruido! Patata ladra y el volcán despierta.':'¡Demasiado ruido! '+currentCharacter().name+' pide silencio.';
+ level=l;stage.dataset.level=l;$('#num').textContent=profile;$('#mode').textContent=titles[profile];$('#hint').textContent=l===0?hints[profile]:l===1?'Estamos gritando. Bajamos un poco la voz.':l===2?'Hemos superado el volumen permitido. '+currentCharacter().name+' se enfada.':'¡Demasiado ruido! El volcán de '+currentCharacter().name+' despierta.';
  $('#reaction').textContent=['','','Grrr…',(['patata','pablo'].includes(currentCharacter().key)?'¡Guau!':'¡Silencio!')][l];
  if(count&&session&&over&&from===0)session.warnings++;
  if(count&&warning&&from<2){strikes++;if(strikes>=6){strikes=0;if(stars>0){stars--;if(session)session.lost++;updateStars();$('#hint').textContent='Sexto aviso. Perdemos una estrella, no el récord.';}}saveNow();}
@@ -254,18 +319,18 @@ function choose(p){profile=p;all('[data-profile]').forEach(x=>x.setAttribute('ar
 function loop(now){if(document.hidden){previous=now;raf=requestAnimationFrame(loop);return;}let dt=Math.min(.1,(now-previous)/1000);previous=now;let volume=vols[demo];
  if(microphone&&analyser){if(now>=quietMicUntil){analyser.getFloatTimeDomainData(data);let e=0;for(let i=0;i<data.length;i++)e+=data[i]*data[i];const db=20*Math.log10(Math.max(.00001,Math.sqrt(e/data.length)))+(Number($('#sensitivity').value)-52)*.5;smooth=smooth*.77+db*.23;let v=smooth<-52?0:smooth<-41?1:smooth<-29?2:smooth<-17?3:4;volume=Math.min(1,Math.max(0,(smooth+64)/42));if(v!==pendingLevel){pendingLevel=v;pendingAt=now;}if(v!==noise&&now-pendingAt>(v<noise?420:500))state(v,now);}else volume=vols[noise];}
  if(running&&!document.hidden&&session){session.elapsed+=dt;session.levels[Math.min(3,noise)]+=dt;}
- if(running&&!document.hidden&&noise===0){streak+=dt;const elapsed=Math.floor(streak+1e-8);if(session)session.best=Math.max(session.best,elapsed);if(elapsed>best){best=elapsed;if(now-lastSaved>3000){saveNow();lastSaved=now;}}if(elapsed>=goal){stars++;earnedStar();if(session)session.earned++;history.push({seconds:elapsed,day:new Date().toISOString().slice(0,10)});history=history.slice(-30);goal=Math.max(best,elapsed)+60;updateStars(true);saveNow();}}
+ if(running&&!document.hidden&&noise===0){streak+=dt;const elapsed=Math.floor(streak+1e-8);if(session)session.best=Math.max(session.best,elapsed);if(elapsed>best){best=elapsed;if(now-lastSaved>3000){saveNow();lastSaved=now;}}if(elapsed>=goal){stars++;earnedStar();if(session)session.earned++;history.push({seconds:elapsed,day:new Date().toISOString().slice(0,10)});history=history.slice(-30);goal=Math.max(best,elapsed)+60;updateStars(true);celebrateStar(false,now);saveNow();}}
  if(now>=visualUntil)stage.dataset.barking='false';
  if(running&&level>=2&&now>=quietMicUntil)play(level,now);
  for(let i=0;i<bars.length;i++)bars[i].classList.toggle('lit',i<Math.round(volume*20));
  $('#meter').setAttribute('aria-valuenow',Math.round(volume*100));updateClock();raf=requestAnimationFrame(loop);
 }
-function stopMic(){if(stream)stream.getTracks().forEach(t=>t.stop());if(ctx)ctx.close().catch(()=>{});stream=ctx=analyser=null;microphone=false;running=false;resetStreak();stopSounds();$('#mic').textContent='Activar micrófono';}
-$('#mic').onclick=async()=>{if(starting)return;if(microphone){stopMic();noise=0;state(0,performance.now(),true,false);$('#status').textContent='Micrófono apagado.';endSession();return;}if(!navigator.mediaDevices?.getUserMedia){$('#status').textContent='El navegador no permite el micrófono aquí. Usa los botones de prueba.';return;}starting=true;$('#mic').disabled=true;try{stream=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:false,echoCancellation:true}});ctx=new AudioContext();await ctx.resume();analyser=ctx.createAnalyser();analyser.fftSize=1024;ctx.createMediaStreamSource(stream).connect(analyser);data=new Float32Array(analyser.fftSize);smooth=-66;pendingLevel=0;pendingAt=performance.now();microphone=true;running=true;demoActive=false;beginSession('mic');$('#demoToggle').textContent='Probar sin micrófono';$('#demoNoise').disabled=true;$('#mic').textContent=stopText;$('#status').textContent=previewOnly?'Modo docente con micro. No se guardan estrellas ni récords.':'Micrófono activo. Solo se mide el volumen en este dispositivo.';state(0,performance.now());}catch(e){stopMic();$('#status').textContent='No he podido activar el micrófono. Revisa el permiso del navegador o usa los botones de prueba.';}finally{starting=false;$('#mic').disabled=false;}};
+function stopMic(){clearParty();if(stream)stream.getTracks().forEach(t=>t.stop());if(ctx)ctx.close().catch(()=>{});stream=ctx=analyser=null;microphone=false;running=false;resetStreak();stopSounds();$('#mic').textContent='Activar micrófono';}
+$('#mic').onclick=async()=>{if(starting)return;if(microphone){stopMic();noise=0;state(0,performance.now(),true,false);$('#status').textContent='Micrófono apagado.';endSession();return;}unlockFx();if(!navigator.mediaDevices?.getUserMedia){$('#status').textContent='El navegador no permite el micrófono aquí. Usa los botones de prueba.';return;}starting=true;cancelStart=false;$('#mic').disabled=true;try{stream=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:false,echoCancellation:true}});if(cancelStart){stream.getTracks().forEach(t=>t.stop());stream=null;return;}ctx=new AudioContext();await ctx.resume();if(cancelStart){stopMic();return;}analyser=ctx.createAnalyser();analyser.fftSize=1024;ctx.createMediaStreamSource(stream).connect(analyser);data=new Float32Array(analyser.fftSize);smooth=-66;pendingLevel=0;pendingAt=performance.now();microphone=true;running=true;demoActive=false;beginSession('mic');$('#demoToggle').textContent='Probar sin micrófono';$('#demoNoise').disabled=true;$('#mic').textContent=stopText;$('#status').textContent=previewOnly?'Modo docente con micro. No se guardan estrellas ni récords.':'Micrófono activo. Solo se mide el volumen en este dispositivo.';state(0,performance.now());}catch(e){if(cancelStart)return;stopMic();$('#status').textContent='No he podido activar el micrófono. Revisa el permiso del navegador o usa los botones de prueba.';}finally{starting=false;$('#mic').disabled=false;}};
 all('[data-profile]').forEach(b=>b.onclick=()=>choose(+b.dataset.profile));
-$('#demoToggle').onclick=()=>{if(microphone){stopMic();noise=0;state(0,performance.now(),true,false);endSession();return;}
+$('#demoToggle').onclick=()=>{unlockFx();if(microphone){stopMic();noise=0;state(0,performance.now(),true,false);endSession();return;}
  demoActive=!demoActive;running=demoActive;$('#demoNoise').disabled=!demoActive;$('#demoToggle').textContent=demoActive?stopText:'Probar sin micrófono';
- if(demoActive)beginSession('demo');else{demo=0;stopSounds();resetStreak();$('#demoNoise').value=0;$('#demoName').textContent='Silencio';}
+ if(demoActive)beginSession('demo');else{demo=0;stopSounds();clearParty();resetStreak();$('#demoNoise').value=0;$('#demoName').textContent='Silencio';}
  state(demo,performance.now(),true,false);if(!demoActive){endSession();$('details').open=false;}
 };
 $('#demoNoise').oninput=e=>{demo=Number(e.target.value);$('#demoName').textContent=noiseNames[demo];state(demo,performance.now());};
@@ -275,6 +340,72 @@ $('#sensitivity').oninput=e=>{$('#sensOut').textContent=e.target.value+' %';save
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen();}catch{}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSounds();saveNow();if(running)resetStreak();}});
 addEventListener('pagehide',()=>{saveNow();cancelAnimationFrame(raf);stopMic();});
+const signatures={
+ patata:['¡El salto croqueta!','◆ ✦ ● 🥔', [115,140,102]], estela:['¡Explosión de luz!','✧ ✦ ★ ✨',[410,325,255]],
+ arturo:['¡El meneo del zorro!','✦ ◆ 🍂',[245,165,216]], bruno:['¡El gran aullido estelar!','☾ ✦ ★',[155,220,126]],
+ daniel:['¡Aleteo supersónico!','✦ ♪ 🪶',[465,296,420]], pablo:['¡Derrape de campeón!','● ✦ ◇',[145,230,184]],
+ tina:['¡El pasito tortuga!','✿ ◇ ✦',[187,141,111]], brisa:['¡Remolino de brisa!','❋ ✧ 🍃',[315,510,264]]
+};
+let fxCtx=null,fxNodes=[],partyTimer=0,teacherBackup=null,cancelStart=false;
+function unlockFx(){
+ if(muted)return;
+ try{fxCtx ||= new (window.AudioContext||window.webkitAudioContext)();if(fxCtx.state==='suspended')fxCtx.resume().catch(()=>{});}catch{}
+}
+document.addEventListener('pointerdown',unlockFx,{passive:true});
+document.addEventListener('keydown',unlockFx);
+function tone(f,to,duration,delay=0,vol=.09,type='triangle'){
+ if(muted||!fxCtx||fxCtx.state!=='running')return;
+ const osc=fxCtx.createOscillator(), gain=fxCtx.createGain(),t=fxCtx.currentTime+delay;
+ osc.type=type;osc.frequency.setValueAtTime(f,t);osc.frequency.exponentialRampToValueAtTime(to,t+duration);
+ gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime(vol,t+.035);
+ gain.gain.exponentialRampToValueAtTime(.001,t+duration);osc.connect(gain);gain.connect(fxCtx.destination);fxNodes.push(osc);
+ osc.onended=()=>{fxNodes=fxNodes.filter(n=>n!==osc);osc.disconnect();gain.disconnect();};osc.start(t);osc.stop(t+duration+.01);
+}
+function clearParty(){clearTimeout(partyTimer);delete stage.dataset.party;$('#celebration').replaceChildren();$('#partyRibbon').hidden=true;}
+function celebrateStar(preview=false,now=performance.now()){
+ const {key}=currentCharacter(),[name,glyphs]=signatures[key];clearParty();void stage.offsetWidth;
+ stage.dataset.party=key;const box=$('#celebration'),ribbon=$('#partyRibbon'),glyph=glyphs.split(' ');
+ ribbon.textContent=(preview?'★ Prueba · ':'★ ¡Estrella! · ')+name;ribbon.hidden=false;
+ const colors=['#ffd05e','#ff9eaa','#9aecdc','#b7aaff','#fff1ac'];
+ for(let i=0;i<42;i++){
+  const bit=document.createElement('span');bit.className='piece';bit.textContent=glyph[i%glyph.length];
+  const across=i%2===0?36:68;const styles={left:(across+(Math.random()-.5)*17)+'%',top:(29+Math.random()*19)+'%',size:(11+Math.random()*16)+'px',color:colors[i%colors.length],dur:(1.6+Math.random()*.95)+'s',delay:(Math.random()*.20)+'s',dx:((Math.random()-.5)*Math.min(800,stage.clientWidth||760))+'px',lift:-(52+Math.random()*162)+'px',angle:((Math.random()-.5)*600)+'deg'};
+  for(const [k,v] of Object.entries(styles))bit.style.setProperty('--'+k,v);box.appendChild(bit);
+ }
+ if(!muted&&fxCtx?.state==='running'){
+  quietMicUntil=Math.max(quietMicUntil,now+700);
+  [523,659,784,1047].forEach((f,i)=>tone(f,f*1.013,.16,i*.085,.054,'sine'));
+ }
+ partyTimer=setTimeout(clearParty,2850);
+}
+function leaveTeacher(){
+ if(!previewOnly)return;
+ if(starting)cancelStart=true;
+ if(microphone)stopMic();
+ running=false;demoActive=false;demo=0;session=null;restoreDemo();stopSounds();clearParty();
+ const b=teacherBackup;if(b){
+  seconds=b.seconds;goal=b.goal;streak=b.streak;lastReport=b.lastReport;muted=b.muted;
+  $('#minutes').value=b.minutes;$('#sensitivity').value=b.sensitivity;$('#sensOut').textContent=b.sensitivity+' %';
+  $('#mute').setAttribute('aria-pressed',String(muted));$('#mute').textContent=muted?'Activar avisos':'Silenciar avisos';
+  choose(b.profile);
+ }
+ teacherBackup=null;previewKey=null;previewOnly=false;
+ $('#demoNoise').disabled=true;$('#demoNoise').value=0;$('#demoName').textContent='Silencio';
+ $('#demoToggle').textContent='Probar sin micrófono';$('#summary').hidden=true;$('#live').hidden=false;$('#lastSummary').hidden=!lastReport;
+ $('#status').textContent='Modo docente cerrado. El progreso de la clase no ha cambiado.';
+ state(0,performance.now(),true,false);renderScene();updateStars();updateClock();
+ if($('#scenePicker').open)$('#scenePicker').close();$('#scenes').focus?.();
+}
+$('#exitPreview').onclick=leaveTeacher;
+$('#tryStar').onclick=()=>{if(!previewOnly)return;unlockFx();if(demoActive){demo=0;$('#demoNoise').value=0;$('#demoName').textContent=noiseNames[0];state(0,performance.now(),true,false);}celebrateStar(true);};
+for(const [id,value] of [['tryAngry',2],['tryVolcano',4]])$('#'+id).onclick=()=>{
+ if(!previewOnly||starting||microphone)return;
+ unlockFx();if(!demoActive)$('#demoToggle').onclick();
+ demo=0;state(0,performance.now(),true,false);choose(0);
+ demo=value;$('#demoNoise').value=value;$('#demoName').textContent=noiseNames[value];
+ state(value,performance.now(),true,false);
+};
+
 renderScene();choose(profile);updateStars();updateClock();raf=requestAnimationFrame(loop);
 </script>
 </html>
