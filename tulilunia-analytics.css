@@ -1,0 +1,8 @@
+#tulilunia-cookie-banner{position:fixed;z-index:99999;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:auto;max-width:920px;max-height:calc(100dvh - 32px);overflow:auto;padding:16px 18px;background:#fffdf8;color:#102044;border:2px solid #ffd875;border-radius:14px;box-shadow:0 8px 36px #0006;font:16px/1.45 system-ui,sans-serif;color-scheme:light}
+#tulilunia-cookie-banner p{margin:0 0 12px}
+#tulilunia-cookie-banner a{color:#123b77;text-decoration:underline}
+#tulilunia-cookie-actions{display:flex;gap:8px;flex-wrap:wrap}
+#tulilunia-cookie-actions button,#tulilunia-cookie-settings{appearance:none;min-height:44px;font:600 15px system-ui,sans-serif;border:2px solid #17345f;border-radius:8px;padding:8px 14px;cursor:pointer;background:#fffdf8;color:#17345f}
+#tulilunia-cookie-actions button:focus-visible,#tulilunia-cookie-settings:focus-visible{outline:3px solid #1760b5;outline-offset:3px}
+#tulilunia-cookie-settings{position:fixed;z-index:99998;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));color-scheme:light;box-shadow:0 2px 10px #0003}
+@media(max-width:600px){#tulilunia-cookie-banner{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:12px 14px;font-size:14px}#tulilunia-cookie-actions button{flex:1 1 124px}#tulilunia-cookie-settings{right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}}
