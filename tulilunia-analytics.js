@@ -85,6 +85,7 @@
   const downloads = new Set([location.hostname, 'tulilunia.com', 'tulilunia-recursos-familias.estherpees.chatgpt.site']);
   const matchesHost = (host, base) => host === base || host.endsWith('.' + base);
   const publicResources = new Map([
+    ['/manualidades-en-casa.html','manualidades_en_casa'], ['/manualidades-navidad-tulilunia.pdf','manualidades_navidad_pdf'],
     ['/poema-croqueta-pagina-2.png','poema_croqueta'], ['/poema-croqueta.html','poema_croqueta'],
     ['/repaso-morfologia-guia-visual.pdf','guia_morfologia'],
     ['/repaso-detectives-sustantivos.pdf','detectives_sustantivos'],
