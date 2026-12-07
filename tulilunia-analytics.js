@@ -60,7 +60,11 @@
     }
     if (!pageSent) {
       pageSent = true;
-      window.gtag('event', 'page_view', { ...context(), send_to: ID });
+      const qs = new URLSearchParams(location.search || '');
+      const content = qs.get('utm_content');
+      const campaign = qs.get('utm_source') === 'pinterest' && qs.get('utm_medium') === 'social' && qs.get('utm_campaign') === 'poema_croqueta' && ['ficha','video'].includes(content)
+        ? { campaign_source:'pinterest',campaign_medium:'social',campaign_name:'poema_croqueta',campaign_content:content } : {};
+      window.gtag('event', 'page_view', { ...context(), ...campaign, send_to: ID });
     }
   };
   const disable = () => {
@@ -80,6 +84,22 @@
   // Aggregate only. Never send link titles, selectors, query strings, IDs or PDF filenames.
   const downloads = new Set([location.hostname, 'tulilunia.com', 'tulilunia-recursos-familias.estherpees.chatgpt.site']);
   const matchesHost = (host, base) => host === base || host.endsWith('.' + base);
+  const publicResources = new Map([
+    ['/poema-croqueta-pagina-2.png','poema_croqueta'], ['/poema-croqueta.html','poema_croqueta'],
+    ['/repaso-morfologia-guia-visual.pdf','guia_morfologia'],
+    ['/repaso-detectives-sustantivos.pdf','detectives_sustantivos'],
+    ['/cinco-sentidos.html','cinco_sentidos'], ['/partes-de-un-cuento.html','partes_cuento'],
+    ['/partes-de-un-cuento.pdf','partes_cuento'],
+    ['/esquema-lengua-unidad-1.html','lengua_unidad_1'], ['/esquema-lengua-unidad-1.pdf','lengua_unidad_1'],
+    ['/01_DESCARGABLE_ESTELA.pdf','rutina_estela'], ['/02_DESCARGABLE_BRISA.pdf','respiro_brisa'],
+    ['/03_DESCARGABLE_ARTURO.pdf','orden_arturo']
+  ]);
+  const publicVideos = new Map([
+    ['m3yKaacz5Bc','estela_luces'], ['ii6JZ1MuSv0','arturo_dibujo'],
+    ['4VxqbxjMvSY','parece_patata'], ['e1eV6ZhL2TE','halloween_tulilunia'],
+    ['URObEAjBAmQ','calma_daniel'], ['MSLiT7bFGPg','calma_pablo'], ['i1rFXg268eI','calma_estela'],
+    ['linSdVuXB-E','calma_arturo'], ['KH2p1sakAVc','calma_brisa']
+  ]);
   function handleLink(e) {
     if (e.type === 'auxclick' && e.button !== 1) return;
     if (!canMeasure()) return;
@@ -93,7 +113,13 @@
     const host = u.hostname;
     const pdf = /\.pdf$/i.test(u.pathname);
     if (downloads.has(host) && (pdf || link.hasAttribute('download'))) {
-      push('descarga_recurso', { tipo_recurso: pdf ? 'pdf' : 'archivo' });
+      const recurso = publicResources.get(u.pathname) || (here === '/cinco-sentidos.html' ? (/(?:ingl|english)/i.test(u.pathname) ? 'cinco_sentidos_ingles' : 'cinco_sentidos') : null);
+      push('descarga_recurso', { tipo_recurso: pdf ? 'pdf' : 'archivo', ...(recurso ? { recurso } : {}) });
+      return;
+    }
+    if (u.origin === location.origin) {
+      const acceso = u.pathname === '/ruidometro.html' ? 'ruidometro' : publicResources.get(u.pathname) || (u.pathname === '/' ? ({'#cuento':'cuentos','#recursos':'recursos'})[u.hash] : null);
+      if (acceso) push('acceso_publico', { acceso });
       return;
     }
     const allowed = [
@@ -111,10 +137,14 @@
       : link.closest('#canciones') ? 'cancion'
       : link.closest('#descargables,#tulilunia-en-clase') ? 'recurso'
       : link.closest('footer') ? 'red_social' : 'enlace';
-    push('clic_externo', { destino: destination, tipo_enlace: kind });
+    const contenido = destination === 'youtube' ? publicVideos.get(u.searchParams.get('v')) : null;
+    push('clic_externo', { destino: destination, tipo_enlace: kind, ...(contenido ? { contenido } : {}) });
   }
   document.addEventListener('click', handleLink, true);
   document.addEventListener('auxclick', handleLink, true);
+  document.addEventListener('play', (event) => {
+    if (here === '/' && event.target?.matches?.('.intro-film video')) push('reproducir_video', { contenido: 'intro_tulilunia' });
+  }, true);
 
   const closeBanner = (focus) => {
     const current = document.getElementById('tulilunia-cookie-banner');
