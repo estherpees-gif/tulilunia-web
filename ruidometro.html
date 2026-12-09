@@ -23,6 +23,10 @@ button:hover,button[aria-pressed=true]{background:#e8c477;color:#22342a;border-c
 main[data-level="0"] .still,main[data-level="1"] .still,main[data-level="2"] .grr,main[data-level="3"] .bark{opacity:1}
 main[data-level="2"] .actor{animation:tense .23s ease-in-out infinite}
 main[data-level="3"] .actor{animation:bark .44s ease-in-out infinite}
+main[data-team-hop="2"]:not([data-party]) .actor{animation:team-hop .54s ease-in-out both}
+main[data-team-hop="3"]:not([data-party]) .actor{animation:team-bark-hop .64s ease-in-out both}
+@keyframes team-hop{0%,100%{transform:translateY(0)}18%{transform:translateY(2px) scale(1.055,.94)}46%{transform:translateY(-28px) rotate(-2deg) scale(1.025,1.04)}76%{transform:translateY(0) scale(1.035,.95)}}
+@keyframes team-bark-hop{0%,100%{transform:translateY(0)}15%{transform:translateY(2px) scale(1.07,.92)}42%{transform:translateY(-41px) rotate(-3deg) scale(1.02,1.06)}73%{transform:translateY(0) scale(1.06,.94)}}
 @keyframes breathe{50%{transform:scale(1.014,.982)}}
 @keyframes tense{25%{transform:rotate(-1deg) scale(1.038,.976)}75%{transform:rotate(.8deg) scale(1.015,.989)}}
 @keyframes bark{33%{transform:scale(1.064,.938) rotate(-1.3deg)}67%{transform:scale(.986,1.027) rotate(.6deg)}}
@@ -211,7 +215,7 @@ function readSave(){try{const m=document.cookie.split('; ').find(x=>x.startsWith
 const save=readSave(), valid=(v,f,max)=>Number.isFinite(v)&&v>=0?Math.min(max,Math.floor(v)):f;
 let rewardCelebrated=save.rewardCelebrated===true;
 let history=Array.isArray(save.history)?save.history.filter(x=>x&&Number.isFinite(x.seconds)).slice(-30):[];
-let ctx,stream,analyser,data,microphone=false,starting=false,muted=false,seconds=Math.max(6,valid(save.seconds,120,3600)),streak=0,profile=valid(save.profile,3,3),demoActive=false,noise=0,stars=valid(save.stars,0,1000000),best=valid(save.best,0,86400),goal=0,strikes=valid(save.strikes,0,5),running=false,level=0,demo=0,previous=performance.now(),pendingLevel=0,pendingAt=0,quietMicUntil=0,visualUntil=0,lastSound=-1e9,next=[0,0,0,0],smooth=0,raf,lastSaved=0;
+let ctx,stream,analyser,data,microphone=false,starting=false,muted=false,seconds=Math.max(6,valid(save.seconds,120,3600)),streak=0,profile=valid(save.profile,3,3),demoActive=false,noise=0,stars=valid(save.stars,0,1000000),best=valid(save.best,0,86400),goal=0,strikes=valid(save.strikes,0,5),running=false,level=0,demo=0,previous=performance.now(),pendingLevel=0,pendingAt=0,quietMicUntil=0,visualUntil=0,teamHopUntil=0,lastSound=-1e9,next=[0,0,0,0],smooth=0,raf,lastSaved=0;
 function saveNow(){if(session?.kind==='demo'||session?.kind==='teacher'||previewOnly)return;const payload=JSON.stringify({seconds,stars,best,history,strikes,profile,earnedTotal,sceneKey,summarySaved,rewardCelebrated,sensitivity:Math.round(Number($('#sensitivity').value))});
  if(location.protocol==='https:')try{document.cookie=KEY+'='+encodeURIComponent(payload)+'; Path=/; Max-Age=31536000; SameSite=Lax; Secure';}catch{}
  try{localStorage.setItem(KEY,payload);}catch{}
@@ -293,14 +297,16 @@ $('#lastSummary').onclick=renderSummary;
 if(lastReport)$('#lastSummary').hidden=false;
 $('#summaryBack').onclick=()=>{$('#summary').hidden=true;$('#live').hidden=false;$('#lastSummary').hidden=!lastReport;$('#mic').focus?.();};
 function updateStars(pop=false){$('#stars').textContent=(stars?'★ ':'☆ ')+stars;if(pop){$('#stars').classList.remove('pop');void $('#stars').offsetWidth;$('#stars').classList.add('pop');}}
-function stopSounds(){fxNodes.splice(0).forEach(n=>{try{n.stop();}catch{}});Object.values(audio).flat().forEach(a=>{a.pause();a.currentTime=0;});quietMicUntil=0;visualUntil=0;stage.dataset.barking='false';}
+function stopSounds(){fxNodes.splice(0).forEach(n=>{try{n.stop();}catch{}});Object.values(audio).flat().forEach(a=>{a.pause();a.currentTime=0;});quietMicUntil=0;visualUntil=0;teamHopUntil=0;delete stage.dataset.teamHop;stage.dataset.barking='false';}
 function play(l,now,force=false){
  if(!audio[l]||(!force&&now-lastSound<5500))return;
  stopSounds();lastSound=now;const key=currentCharacter().key,dog=['patata','pablo'].includes(key);
+ if(profile===2&&key==='patata'&&force){stage.dataset.teamHop=String(l);teamHopUntil=now+(l===3?660:560);}
  if(l===3){stage.dataset.barking='true';visualUntil=now+1200;}
  if(muted)return;
  if(dog){
   const a=audio[l][next[l]++%audio[l].length],length=Math.max(700,(a.duration||1.25)*1000);
+  a.volume=profile===2?(l===2?.86:.80):.48;
   if(l===3)visualUntil=now+length;
   quietMicUntil=now+length+300;a.play().catch(()=>{});return;
  }
@@ -309,7 +315,7 @@ function play(l,now,force=false){
  if(l===2){tone(a,a*.66,.23,0,.087);tone(b,c*.84,.24,.14,.071);}
  else{tone(95,42,.53,0,.11,'sine');tone(a,b,.19,.04,.083);tone(b*1.25,c*.66,.37,.22,.094);}
 }
-function state(raw,now,force=false,count=true){const from=level;noise=raw;const over=raw>profile;const warning=(over&&profile!==2);const l=!over?0:profile===2?1:raw>=3?3:2;
+function state(raw,now,force=false,count=true){const from=level;noise=raw;const over=raw>profile;const warning=(over&&profile!==2);const l=!over?0:profile===2?(raw>=4?3:2):raw>=3?3:2;
  if(noise!==0&&streak>0)resetStreak();
  if(l===from&&!force)return;
  level=l;stage.dataset.level=l;$('#num').textContent=profile;$('#mode').textContent=titles[profile];$('#hint').textContent=l===0?hints[profile]:l===1?'Estamos gritando. Bajamos un poco la voz.':l===2?'Hemos superado el volumen permitido. '+currentCharacter().name+' se enfada.':'¡Demasiado ruido! El volcán de '+currentCharacter().name+' despierta.';
@@ -324,6 +330,7 @@ function loop(now){if(document.hidden){previous=now;raf=requestAnimationFrame(lo
  if(running&&!document.hidden&&session){session.elapsed+=dt;session.levels[Math.min(3,noise)]+=dt;}
  if(running&&!document.hidden&&noise===0){streak+=dt;const elapsed=Math.floor(streak+1e-8);if(session)session.best=Math.max(session.best,elapsed);if(elapsed>best){best=elapsed;if(now-lastSaved>3000){saveNow();lastSaved=now;}}if(elapsed>=goal){stars++;earnedStar();if(session)session.earned++;history.push({seconds:elapsed,day:new Date().toISOString().slice(0,10)});history=history.slice(-30);goal=Math.max(best,elapsed)+60;updateStars(true);celebrateStar(false,now);saveNow();}}
  if(now>=visualUntil)stage.dataset.barking='false';
+ if(teamHopUntil&&now>=teamHopUntil){teamHopUntil=0;delete stage.dataset.teamHop;}
  if(running&&level>=2&&now>=quietMicUntil)play(level,now);
  for(let i=0;i<bars.length;i++)bars[i].classList.toggle('lit',i<Math.round(volume*20));
  $('#meter').setAttribute('aria-valuenow',Math.round(volume*100));updateClock();raf=requestAnimationFrame(loop);
