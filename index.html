@@ -27,15 +27,36 @@
 .villancico-visual:hover .villancico-play,.estreno-imagen:hover .villancico-play{background:#243d68}
 @media(max-width:580px){.estreno-navidad{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:18px;padding:10px}.estreno-texto{padding:1px 5px 5px}.estreno-navidad h2{margin-bottom:.55rem}.estreno-navidad .estreno-boton{padding:7px 12px;font-size:.92rem}}
 </style>
+<style id="tulilunia-primer-libro">
+.libro-estreno{display:grid;grid-template-columns:clamp(92px,21vw,172px) minmax(0,1fr);align-items:center;gap:clamp(12px,3vw,30px);margin:22px auto 0;padding:clamp(10px,2vw,20px);max-width:900px;text-align:left;border:1px solid #aa8959;border-radius:20px;background:radial-gradient(ellipse at 9% 12%,#3b355a 0,transparent 58%),linear-gradient(112deg,#25305a,#10274d);color:var(--b)}
+.libro-estreno-portada{display:block;border-radius:10px;overflow:hidden;box-shadow:0 6px 24px #020b1a99}
+.libro-estreno-portada img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.libro-estreno .kicker{display:block;font-size:.72rem;letter-spacing:.11em}
+.libro-estreno h2{color:var(--b);font-size:clamp(1.13rem,3.8vw,2rem);line-height:1.13;margin:.25rem 0 .4rem}
+.libro-estreno p{margin:0 0 .55rem;font-size:clamp(.85rem,2.4vw,1.05rem);color:#e6effc}
+.libro-estreno .button{min-height:44px;padding:.45rem .8rem;text-align:center;line-height:1.2}
+@media(max-width:370px){.libro-estreno{margin-top:16px;gap:10px}.libro-estreno .kicker{font-size:.65rem;letter-spacing:.07em}}
+</style>
 <link rel="stylesheet" href="/tulilunia-analytics.css">
 <script defer src="/tulilunia-analytics.js"></script>
 <style>.free-resource-thumb{display:block;width:min(100%,12rem);margin:0 0 1rem}.free-resource-thumb img{display:block;width:100%;height:auto;border-radius:.85rem;border:1px solid #8e7b5d;aspect-ratio:2/3;object-fit:contain;background:#071426}.craft-home{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:clamp(.65rem,3vw,1.35rem);align-items:center;margin-block:1rem}.craft-home .free-resource-thumb{margin:0;max-width:150px}.craft-home h3{margin:.3rem 0}.craft-home p{margin:.4rem 0 .7rem}</style>
 <style>.download-image.classroom-thumbnail{height:auto;aspect-ratio:4/5;object-fit:contain;object-position:center;background:#fff}</style></head><body>
 <a class="skip" href="#contenido">Saltar al contenido</a><header class="site-header"><div class="container nav"><a class="brand" href="#inicio"><img src="logoredondo.png" width="36" height="36" alt=""><span>Tulilunia</span></a><nav class="full-nav" aria-label="Más secciones"><ul><li><a href="#canciones">Canciones</a></li><li><a href="#personajes">Personajes</a></li><li><a href="#escucha">Calma y audiocuentos</a></li><li><a href="#universo">Sobre Tulilunia</a></li><li><a href="colegio/?v=20261121c">Colegio</a></li></ul></nav><details class="compact-nav"><summary>Menú</summary><nav aria-label="Más secciones"><ul><li><a href="#canciones">Canciones</a></li><li><a href="#personajes">Personajes</a></li><li><a href="#escucha">Calma y audiocuentos</a></li><li><a href="#universo">Sobre Tulilunia</a></li><li><a href="colegio/?v=20261121c">Colegio</a></li></ul></nav></details></div></header>
 <main id="contenido" tabindex="-1"><section class="container welcome" id="inicio" aria-labelledby="welcome-title"><div class="eyebrow">Un mundo para imaginar</div><h1 id="welcome-title">Tuli<span>lunia</span></h1><p class="welcome-lead">Aprender <strong>NO</strong> es aburrido.</p><p>Cuentos, juegos y recursos para imaginar, reír y aprender en casa y en clase.</p>
+<article class="libro-estreno" id="primer-libro" aria-labelledby="primer-libro-titulo">
+  <a class="libro-estreno-portada" data-tl-link="cuento" href="https://www.amazon.es/dp/B0HVG6Q21Y" aria-label="Ver Pablo y el río que tenía prisa en Amazon">
+    <img src="pablo-y-el-rio-portada.webp" width="640" height="640" alt="Portada oficial de Pablo y el río que tenía prisa" fetchpriority="high" decoding="async">
+  </a>
+  <div>
+    <p class="kicker">El primer libro de Tulilunia</p>
+    <h2 id="primer-libro-titulo">Pablo y el río que tenía prisa</h2>
+    <p>¡Ya a la venta en Amazon!</p>
+    <a class="button primary" href="https://www.amazon.es/dp/B0HVG6Q21Y" data-tl-link="cuento">Ver el libro en Amazon <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
 <div class="estreno-navidad" aria-labelledby="estreno-navidad-titulo">
   <a class="estreno-imagen" data-tl-link="cancion" href="https://www.youtube.com/watch?v=po7SIEZYNqc" target="_blank" rel="noopener" aria-label="Ver Baila, baila, Navidad en YouTube">
-    <img src="baila-baila-navidad-miniatura.webp" alt="Zampi señala la estrella de Navidad mientras los amigos de Tulilunia miran al cielo" width="1280" height="720" fetchpriority="high" decoding="async">
+    <img src="baila-baila-navidad-miniatura.webp" alt="Zampi señala la estrella de Navidad mientras los amigos de Tulilunia miran al cielo" width="1280" height="720" decoding="async">
     <span class="villancico-play" aria-hidden="true">▶</span>
   </a>
   <div class="estreno-texto">

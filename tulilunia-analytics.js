@@ -127,7 +127,7 @@
       ['youtube.com','youtube'], ['youtu.be','youtube'], ['spotify.com','spotify'],
       ['apple.com','apple'], ['play.google.com','google_play'], ['kobo.com','kobo'], ['storytel.com','storytel'],
       ['canva.com','canva'], ['wordwall.net','wordwall'], ['liveworksheets.com','liveworksheets'],
-      ['kahoot.com','kahoot'], ['pinterest.com','pinterest'], ['instagram.com','instagram'], ['tiktok.com','tiktok']
+      ['kahoot.com','kahoot'], ['pinterest.com','pinterest'], ['instagram.com','instagram'], ['tiktok.com','tiktok'], ['amazon.es','amazon']
     ];
     const destination = allowed.find(([domain]) => matchesHost(host, domain))?.[1];
     if (!destination) return;
